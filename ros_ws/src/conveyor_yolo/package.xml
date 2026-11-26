@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>conveyor_yolo</name>
+  <version>0.1.0</version>
+  <description>Gazebo conveyor + overhead camera + YOLOv8 detection</description>
+  <maintainer email="you@example.com">you</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>vision_msgs</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

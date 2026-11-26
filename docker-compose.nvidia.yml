@@ -1,0 +1,16 @@
+# Use together with the base file:
+#   docker compose -f docker-compose.yml -f docker-compose.nvidia.yml up
+# Requires nvidia-container-toolkit on the host.
+services:
+  sim:
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - LIBGL_ALWAYS_SOFTWARE=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

@@ -1,0 +1,17 @@
+services:
+  sim:
+    build: .
+    image: conveyor-yolo:jazzy
+    network_mode: host          # simplest for DDS + gz-transport + X11
+    shm_size: "2gb"             # PyTorch dataloaders need shared memory
+    stdin_open: true
+    tty: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - LIBGL_ALWAYS_SOFTWARE=${LIBGL_ALWAYS_SOFTWARE:-1}   # CPU rendering; NVIDIA override sets 0
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ./ros_ws/src:/ws/src    # edit code on the host, no rebuild needed (symlink-install)
+      - ./data:/data            # datasets, trained weights
+    command: ros2 launch conveyor_yolo sim.launch.py
